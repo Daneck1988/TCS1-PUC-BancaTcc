@@ -4,10 +4,10 @@ interface ButtonProps{
 	//children?:   HTMLElement
 	label?:      string
 	//iconPath?:   string
-	background?: "solid" | "outline" | "subtle" | "text" | "link"
-	color?:      "primary" | "accent" | "success" | "danger" | "warning" | "info" | "inverse" | "secondary"
+	background?: "solid" | "outline" //Bootstrap6:| "subtle" | "text" | "link"
+	color?:      "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark"
 	type?:       "button" | "submit" | "reset"
-	size?:       "lg" | "sm" | "xs" | ""
+	size?:       "lg" | "sm" | ""
 	//isIcon?:     boolean
 	isDisabled?: boolean
 	onClick?:    () => void
@@ -27,22 +27,19 @@ export const Button = (
 		onClick = () => {}
 	} : ButtonProps
 ) => {
-	let classes: string = `theme-${color}`
-	classes += ` btn-${background}`
-	if(background == "link") classes += " btn"
+	let classes: string = "btn"
+	classes += ` btn-${background == "solid" ? "" : background + "-"}${color}`
 	if(size != "") classes += ` btn-${size}`
 	//if(isIcon) classes += " btn-icon"
 
 	return(
 		<>
-		<div className="d-grid">
 			<button
 				type={type}
 				className={classes}
 				onClick={onClick}
 				disabled={isDisabled}
 			>{label}</button>
-		</div>
 		</>
 	);
 };
