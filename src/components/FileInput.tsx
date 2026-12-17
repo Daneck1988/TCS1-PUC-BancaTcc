@@ -4,7 +4,6 @@ interface FileInputProps extends InputHTMLAttributes<HTMLInputElement>{
 	label:           string,
 	accept:          string,
 	name:            string,
-	onChange?: () => void,
 	error?:          string
 };
 
@@ -13,13 +12,25 @@ export const FileInput = (
 		label,
 		accept,
 		name,
-		onChange = () => {},
-		error,
+		error = "",
 		...props
 	}: FileInputProps
 ) => {
-	return (
+	let id = name.toUpperCase();
+	return(
 		<>
+		<label
+			htmlFor={id}
+			className="form-label">
+			{label}
+		</label>
+		<input
+			type="file"
+			id={id}
+			name={name}
+			className={`form-control[type=file] ${error ? 'is-invalid' : ''}`}
+			{...props}>
+		</input>
 		</>
 	)
 }

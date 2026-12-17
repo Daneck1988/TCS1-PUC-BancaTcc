@@ -3,23 +3,35 @@ import type { TextareaHTMLAttributes } from "react";
 interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>{
 	label:           string,
 	name:            string,
-	value?:          string,
-	onChange?: () => void,
-	error?:          string
+	rows:            number,
+	value?:          string
 };
 
 export const TextArea = (
 	{
 		label,
 		name,
-		value,
-		onChange = () => {},
-		error,
+		rows,
+		value = "",
 		...props
 	}: TextAreaProps
 ) => {
-	return (
+	let id = name.toUpperCase();
+	return(
 		<>
+		<label
+			htmlFor={id}
+			className="form-label">
+			{label}
+		</label>
+		<textarea
+			id={id}
+			name={name}
+			value={value}
+			rows={rows}
+			className="form-control"
+			{...props}>
+		</textarea>
 		</>
 	)
 }

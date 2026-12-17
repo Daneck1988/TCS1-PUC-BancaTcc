@@ -7,7 +7,6 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement>{
 	type:            FormTypes,
 	name:            string,
 	value?:          string | number,
-	onChange?: () => void,
 	placeholder?:    string,
 	error?:          string
 };
@@ -18,14 +17,12 @@ export const Input = (
 		type,
 		name,
 		value = "",
-		onChange = () => {},
 		placeholder = "",
 		error = "",
 		...props
 	}: InputProps
 ) =>{
 	let id = name.toUpperCase();
-	// error unused for now
 	return(
 		<>
 		<label
@@ -39,10 +36,10 @@ export const Input = (
 			id={id}
 			value={value}
 			placeholder={placeholder}
-			onChange={onChange}
-			className=".form-control" // check .invalid_feedback
+			className={`form-control ${error ? 'is-invalid' : ''}`} // check .invalid_feedback
 			{...props}>
 		</input>
+		{error && <div className="invalid-feedback d-block mb-2">{error}</div>}
 		</>
 	)
 }

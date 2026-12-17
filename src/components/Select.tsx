@@ -1,27 +1,39 @@
 import type { SelectHTMLAttributes } from "react";
 
+// [valor, label]
+type SelectOption = [string, string]
+
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>{
 	label:           string,
 	name:            string,
-	value?:          string,
-	onChange?: () => void,
-	placeholder?:    string,
-	error?:          string
+	options:         SelectOption[],
 };
 
 export const Select = (
 	{
 		label,
 		name,
-		value,
-		onChange = () => {},
-		placeholder,
-		error,
+		options,
 		...props
 	}: SelectProps
 ) => {
-	return (
+	let id = name.toUpperCase();
+	return(
 		<>
+		<label
+			htmlFor={id}
+			className="form-label">
+			{label}
+		</label>
+		<select
+			name={name}
+			id={id}
+			className="form-select"
+			{...props}>
+				{options.map(option => (
+					<option key={option[0]} value={option[0]}>{option[1]}</option>
+				))}
+		</select>
 		</>
 	)
 }

@@ -4,26 +4,24 @@ type Color = "primary" | "secondary" | "success" | "danger" | "warning" | "info"
 | "light" | "dark"
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
-	children?:   ReactNode
-	label?:      string
-	type?:       "button" | "submit"
-	background?: "solid" | "outline"
-	color?:      Color
-	size?:       "lg" | "sm" | ""
+	children?:   ReactNode,
+	label?:      string,
+	type?:       "button" | "submit",
+	background?: "solid" | "outline",
+	color?:      Color,
+	size?:       "lg" | "sm" | "",
 	isDisabled?: boolean
-	onClick?:    () => void
 };
 
 export const Button = (
 	{
-		children,
+		children = "",
 		label = "",
 		type = "button",
 		background = "solid",
 		color = "primary",
 		size = "",
 		isDisabled = false,
-		onClick = () => {},
 		...props
 	} : ButtonProps
 ) => {
@@ -36,10 +34,9 @@ export const Button = (
 			<button
 				type={type}
 				className={classes}
-				onClick={onClick}
 				disabled={isDisabled}
 				{...props}
-			>{label}</button>
+			>{label}{children}</button>
 		</>
 	);
 };
