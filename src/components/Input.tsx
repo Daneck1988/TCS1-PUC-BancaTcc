@@ -16,30 +16,30 @@ export const Input = (
 		label,
 		type,
 		name,
-		value = "",
+		value,
 		placeholder = "",
-		error = "",
+		error,
 		...props
 	}: InputProps
 ) =>{
 	let id = name.toUpperCase();
 	return(
-		<>
-		<label
-			htmlFor={id}
-			className="form-label">
-			{label}
-		</label>
-		<input
-			type={type}
-			name={name}
-			id={id}
-			value={value}
-			placeholder={placeholder}
-			className={`form-control ${error ? 'is-invalid' : ''}`} // check .invalid_feedback
-			{...props}>
-		</input>
-		{error && <div className="invalid-feedback d-block mb-2">{error}</div>}
-		</>
+		<div className="mb-3">
+			<label
+				htmlFor={id}
+				className="form-label">
+				{label}
+			</label>
+			<input
+				type={type}
+				name={name}
+				id={id}
+				value={value}
+				placeholder={placeholder}
+				className={`form-control ${error ? 'is-invalid' : ''}`} // check .invalid_feedback
+				{...props}>
+			</input>
+			{error && <div className="invalid-feedback d-block mb-2">{error}</div>}
+		</div>
 	)
 }

@@ -1,10 +1,10 @@
-
+import { Table } from "../../components/Table"
 
 export const DBG = () =>{
 	return(
 		<div className="container">
 			<div className="row">
-				<h1>Debug page!</h1>
+					<Table columns={["Nome", "Idade"]} data={[["Danilo","21"],["Allann","23"]]}></Table>
 			</div>
 		</div>
 	)

@@ -5,7 +5,7 @@ export interface Usuario{
 	nome:       string
 	email:      string
 	senha_hash: string
-	perfil:     string
+	perfil:     "ALUNO" | "PROFESSOR" | "COORDENADOR"
 	ativo:      boolean
 	criado_em:  Date
 };
