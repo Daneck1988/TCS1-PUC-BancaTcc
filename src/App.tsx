@@ -1,11 +1,16 @@
 import './App.css'
-import { Button } from './components/Button'
+import { BrowserRouter } from 'react-router-dom'
+import { AppRouters } from './routes'
+import { Navbar } from './components/Navbar'
 
 function App() {
 
   return (
     <>
-    <Button label="Bom dia :)" color="danger" background="outline"></Button>
+    <BrowserRouter>
+      <Navbar />
+      <AppRouters />
+    </BrowserRouter>
     </>
   )
 }
