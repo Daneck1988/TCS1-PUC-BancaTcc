@@ -3,7 +3,7 @@
 export interface Banca{
 	id:                number,
 	tccId:             number,
-	salaId:            number,
+	salaId:            number | null,
 	arquivoAvaliadoId: number,
 	data_hora_inicio:  Date,
 	duracao_minutos:   number,
@@ -15,3 +15,5 @@ export interface Banca{
 	prazo_correcoes:   Date,
 	criado_em:         Date
 }
+
+export type NovaBanca = Omit<Banca, "id" | "nota_final" | "resultado">

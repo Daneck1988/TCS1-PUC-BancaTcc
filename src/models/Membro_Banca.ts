@@ -5,6 +5,6 @@ export interface MembroBanca{
 	bancaId:        number,
 	professorId:    number,
 	papel:          "PRESIDENTE" | "AVALIADOR" | "SUPLENTE",
-	status_convite: "PENDENTE" | "ACEITO" | "RECUSADO",
-	respondido_em:  Date
+	statusConvite:  "PENDENTE" | "ACEITO" | "RECUSADO",
+	respondidoEm:   Date
 }

@@ -6,12 +6,12 @@ export interface ArquivoTcc{
 	enviadoPor:      number,
 	tipo:            "PRE_BANCA" | "VERSAO_CORRIGIDA" | "VERSAO_FINAL",
 	versao:          number,
-	nome_original:   string,
-	caminho_storage: string,
-	mime_type:       string, // esperado: application/pdf
-	tamanho_bytes:   number,
-	hash_sha256:     string,
-	enviado_em:      Date,
+	nomeOriginal:    string,
+	caminhoStorage:  string,
+	mimeType:        string, // esperado: application/pdf
+	tamanhoBytes:    number,
+	hashSha256:      string,
+	enviadoEm:       Date,
 	status:          "PENDENTE" | "APROVADO_ORIENTADOR" | "REJEITADO" | "PUBLICADO",
 	observacao:      string
 }

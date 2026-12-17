@@ -5,5 +5,5 @@ export interface Sala{
 	nome:            string,
 	bloco:           string,
 	capacidade:      number,
-	possui_projetor: boolean
+	possuiProjetor:  boolean
 }

@@ -5,5 +5,5 @@ export interface Avaliacao{
 	membroBancaId: number,
 	nota:          number,
 	parecer:       string,
-	registrada_em: Date
+	registradaEm:  Date
 }

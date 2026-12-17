@@ -7,5 +7,5 @@ export interface Notificacao{
 	tipo:       "CONVITE" | "AGENDAMENTO" | "LEMBRETE" | "ENVIO_ARQUIVO" | "RESULTADO",
 	mensagem:   string,
 	lida:       boolean,
-	enviada_em: Date
+	enviadaEm:  Date
 }

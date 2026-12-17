@@ -3,7 +3,7 @@
 export interface AtaBanca{
 	id:          number,
 	bancaId:     number,
-	caminho_pdf: string,
-	gerada_em:   Date,
+	caminhoPdf:  string,
+	geradaEm:    Date,
 	assinada:    boolean
 }

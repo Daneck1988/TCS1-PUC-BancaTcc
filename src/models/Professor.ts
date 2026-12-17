@@ -5,7 +5,7 @@ export interface Professor{
 	usuarioId:          number
 	siape:              string,
 	titulacao:          "ESPECIALISTA" | "MESTRE" | "DOUTOR",
-	area_atuacao:       string,
+	areaAtuacao:        string,
 	externo:            boolean,
-	instituicao_origem: string
+	instituicaoOrigem:  string
 }
